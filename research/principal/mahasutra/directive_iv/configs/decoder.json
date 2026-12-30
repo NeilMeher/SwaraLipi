@@ -1,0 +1,17 @@
+{
+  "id":"MAHASUTRA-IV-JOINT-01",
+  "minimum_step_ms":20,
+  "max_duration_s":0.85,
+  "max_bridge_s":0.22,
+  "short_note_s":0.043,
+  "sigma_cents":37,
+  "cut_cost":0.68,
+  "movement_cents_per_s":1650,
+  "raga_event_cap":0.18,
+  "rhythm_event_cap":0.13,
+  "candidate_rank_weight":0.24,
+  "rejected_energy_cost":0.85,
+  "max_cost_per_frame":4.5,
+  "options_per_branch":2,
+  "branch_limit":12
+}

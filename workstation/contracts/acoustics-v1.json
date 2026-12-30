@@ -1,0 +1,278 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Native-clock acoustic evidence",
+  "type": "object",
+  "required": [
+    "schema",
+    "coordinate",
+    "source",
+    "backend",
+    "score_semantics",
+    "frames",
+    "drone_hypotheses",
+    "trajectories",
+    "preparation"
+  ],
+  "properties": {
+    "schema": {
+      "const": "swaralipi-acoustics-v1"
+    },
+    "coordinate": {
+      "const": "native-original-samples"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "id",
+        "sha256",
+        "sample_rate",
+        "sample_count",
+        "span"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sample_rate": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sample_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "span": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "backend": {
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "configuration_sha256",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "configuration_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "runtime_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "provenance": {
+          "type": "string"
+        }
+      }
+    },
+    "score_semantics": {
+      "enum": [
+        "uncalibrated-salience",
+        "ordinal-rank",
+        "manual-evidence",
+        "missing",
+        "calibrated-probability"
+      ]
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "sample",
+          "selected",
+          "status",
+          "candidates"
+        ],
+        "properties": {
+          "sample": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "support": {
+            "anyOf": [
+              {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "selected": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "observed",
+              "unvoiced",
+              "ambiguous",
+              "preprocessing-missing",
+              "no-candidate"
+            ]
+          },
+          "articulation": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "voicing": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "original_hz",
+                "rank",
+                "role"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "original_hz": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "refined_hz": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "refinement_accepted": {
+                  "type": "boolean"
+                },
+                "rank": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "role": {
+                  "enum": [
+                    "unknown",
+                    "melody",
+                    "drone",
+                    "other",
+                    "shared"
+                  ]
+                },
+                "sigma_log_hz": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "score": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "harmonic": {
+                  "type": "object"
+                },
+                "estimator": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "preparation": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "drone_hypotheses": {
+      "type": "array"
+    },
+    "trajectories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "points"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "sample",
+                "candidate"
+              ],
+              "properties": {
+                "sample": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "candidate": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

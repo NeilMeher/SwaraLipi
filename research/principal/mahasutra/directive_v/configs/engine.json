@@ -1,0 +1,12 @@
+{
+  "id": "MAHASUTRA-V-01",
+  "boundary_mode": "multiscale",
+  "max_context_per_frame": 0.025,
+  "min_class_gap_per_frame": 0.025,
+  "max_tonics": 6,
+  "short_note_cost": 0.45,
+  "cut_discount": 0.6,
+  "min_boundary_change_cents": 65,
+  "min_supported_fraction": 0.5,
+  "resolve_direction_threshold": 1400
+}

@@ -1,0 +1,9 @@
+SwaraLipi uses independently installed Python (Python Software Foundation License),
+NumPy and SciPy (BSD 3-Clause at the project level; see notices in each installed wheel),
+and Tk/Tcl where supplied by Python. These runtimes and libraries are not redistributed
+with this source release. Chromium used for browser testing is not bundled. Interface
+styles rely on existing platform fonts and ship no font files.
+
+No external estimator implementation, model weight, GPL/AGPL component, third-party
+glyph file, or ROD recording is included in the screened source distribution. Consult
+each upstream dependency's terms before redistributing a packaged binary or wheel.

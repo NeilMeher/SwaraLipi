@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+workstation/local/
+workstation/dist/
+*.sqlite3
+*.zip

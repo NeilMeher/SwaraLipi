@@ -1,0 +1,327 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Source-linked scientific analysis",
+  "type": "object",
+  "required": [
+    "schema",
+    "revision",
+    "parent_revision",
+    "source",
+    "clock",
+    "acoustic_evidence_sha256",
+    "notation",
+    "contour",
+    "gestures",
+    "tonic",
+    "raga",
+    "rhythm",
+    "taans",
+    "shruti",
+    "structure",
+    "support",
+    "status",
+    "provenance",
+    "correction_history"
+  ],
+  "properties": {
+    "schema": {
+      "const": "swaralipi-analysis-v1"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "parent_revision": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "id",
+        "sha256",
+        "sample_rate",
+        "sample_count",
+        "span"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "sample_rate": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sample_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "span": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "clock": {
+      "type": "object",
+      "required": [
+        "coordinate",
+        "mapping",
+        "span_semantics"
+      ],
+      "properties": {
+        "coordinate": {
+          "const": "original-samples"
+        },
+        "mapping": {
+          "const": "identity"
+        },
+        "span_semantics": {
+          "const": "half-open"
+        }
+      }
+    },
+    "acoustic_evidence_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "backend": {
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "configuration_sha256",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "configuration_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "runtime_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "provenance": {
+          "type": "string"
+        }
+      }
+    },
+    "contour": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "sample",
+          "conditional_f0_hz",
+          "conditional_cents",
+          "estimator_f0_hz"
+        ],
+        "properties": {
+          "sample": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "conditional_f0_hz": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "conditional_cents": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "estimator_f0_hz": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "notation": {
+      "type": "object",
+      "required": [
+        "bhatkhande",
+        "paluskar",
+        "roman"
+      ],
+      "properties": {
+        "bhatkhande": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "start",
+              "end",
+              "glyph",
+              "register"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "glyph": {
+                "type": "string"
+              },
+              "register": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "paluskar": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "start",
+              "end",
+              "glyph",
+              "register"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "glyph": {
+                "type": "string"
+              },
+              "register": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "roman": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "start",
+              "end",
+              "glyph",
+              "register"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "glyph": {
+                "type": "string"
+              },
+              "register": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "gestures": {
+      "type": "array"
+    },
+    "tonic": {
+      "type": "object"
+    },
+    "raga": {
+      "type": "object"
+    },
+    "rhythm": {
+      "type": "object"
+    },
+    "taans": {
+      "type": "array"
+    },
+    "shruti": {
+      "type": "array"
+    },
+    "alternative_paths": {
+      "type": "array"
+    },
+    "structure": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "support": {
+      "type": "object"
+    },
+    "status": {
+      "type": "object"
+    },
+    "provenance": {
+      "type": "object"
+    },
+    "correction_history": {
+      "type": "array"
+    }
+  }
+}

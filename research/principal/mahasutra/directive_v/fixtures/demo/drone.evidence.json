@@ -1,0 +1,1042 @@
+{
+  "schema": "mahasutra-evidence-artifacts-v1",
+  "packet": {
+    "schema": "mahasutra-evidence-iv-1",
+    "recording": "synthetic-drone",
+    "rate": 8000,
+    "total_samples": 4480,
+    "start": 0,
+    "end": 4480,
+    "frames": [
+      {
+        "sample": 0,
+        "candidates": [
+          {
+            "id": "programmed-contour",
+            "hz": 196.0,
+            "score": null,
+            "role": "melody",
+            "source_ref": null,
+            "confidence": null,
+            "sigma_log_hz": null,
+            "diagnostics": []
+          }
+        ],
+        "status": "observed",
+        "selected": "programmed-contour",
+        "ledger": [],
+        "onset": 1.0
+      },
+      {
+        "sample": 160,
+        "candidates": [
+          {
+            "id": "programmed-contour",
+            "hz": 196.0,
+            "score": null,
+            "role": "melody",
+            "source_ref": null,
+            "confidence": null,
+            "sigma_log_hz": null,
+            "diagnostics": []
+          }
+        ],
+        "status": "observed",
+        "selected": "programmed-contour",
+        "ledger": [],
+        "onset": 0.0
+      },
+      {
+        "sample": 320,
+        "candidates": [
+          {
+            "id": "programmed-contour",
+            "hz": 196.0,
+            "score": null,
+            "role": "melody",
+            "source_ref": null,
+            "confidence": null,
+            "sigma_log_hz": null,
+            "diagnostics": []
+          }
+        ],
+        "status": "observed",
+        "selected": "programmed-contour",
+        "ledger": [],
+        "onset": 0.0
+      },
+      {
+        "sample": 480,
+        "candidates": [
+          {
+            "id": "programmed-contour",
+            "hz": 196.0,
+            "score": null,
+            "role": "melody",
+            "source_ref": null,
+            "confidence": null,
+            "sigma_log_hz": null,
+            "diagnostics": []
+          }
+        ],
+        "status": "observed",
+        "selected": "programmed-contour",
+        "ledger": [],
+        "onset": 0.0
+      },
+      {
+        "sample": 640,
+        "candidates": [
+          {
+            "id": "programmed-contour",
+            "hz": 196.0,
+            "score": null,
+            "role": "melody",
+            "source_ref": null,
+            "confidence": null,
+            "sigma_log_hz": null,
+            "diagnostics": []
+          }
+        ],
+        "status": "observed",
+        "selected": "programmed-contour",
+        "ledger": [],
+        "onset": 0.0
+      },
+      {
+        "sample": 800,
+        "candidates": [
+          {
+            "id": "programmed-contour",
+            "hz": 196.0,
+            "score": null,
+            "role": "melody",
+            "source_ref": null,
+            "confidence": null,
+            "sigma_log_hz": null,
+            "diagnostics": []
+          }
+        ],
+        "status": "observed",
+        "selected": "programmed-contour",
+        "ledger": [],
+        "onset": 0.0
+      },
+      {
+        "sample": 960,
+        "candidates": [
+          {
+            "id": "programmed-contour",
+            "hz": 196.0,
+            "score": null,
+            "role": "melody",
+            "source_ref": null,
+            "confidence": null,
+            "sigma_log_hz": null,
+            "diagnostics": []
+          }
+        ],
+        "status": "observed",
+        "selected": "programmed-contour",
+        "ledger": [],
+        "onset": 0.0
+      },
+      {
+        "sample": 1120,
+        "candidates": [
+          {
+            "id": "programmed-contour",
+            "hz": 293.6681870678296,
+            "score": null,
+            "role": "melody",
+            "source_ref": null,
+            "confidence": null,
+            "sigma_log_hz": null,
+            "diagnostics": []
+          }
+        ],
+        "status": "observed",
+        "selected": "programmed-contour",
+        "ledger": [],
+        "onset": 1.0
+      },
+      {
+        "sample": 1280,
+        "candidates": [
+          {
+            "id": "programmed-contour",
+            "hz": 293.6681870678296,
+            "score": null,
+            "role": "melody",
+            "source_ref": null,
+            "confidence": null,
+            "sigma_log_hz": null,
+            "diagnostics": []
+          }
+        ],
+        "status": "observed",
+        "selected": "programmed-contour",
+        "ledger": [],
+        "onset": 0.0
+      },
+      {
+        "sample": 1440,
+        "candidates": [
+          {
+            "id": "programmed-contour",
+            "hz": 293.6681870678296,
+            "score": null,
+            "role": "melody",
+            "source_ref": null,
+            "confidence": null,
+            "sigma_log_hz": null,
+            "diagnostics": []
+          }
+        ],
+        "status": "observed",
+        "selected": "programmed-contour",
+        "ledger": [],
+        "onset": 0.0
+      },
+      {
+        "sample": 1600,
+        "candidates": [
+          {
+            "id": "programmed-contour",
+            "hz": 293.6681870678296,
+            "score": null,
+            "role": "melody",
+            "source_ref": null,
+            "confidence": null,
+            "sigma_log_hz": null,
+            "diagnostics": []
+          }
+        ],
+        "status": "observed",
+        "selected": "programmed-contour",
+        "ledger": [],
+        "onset": 0.0
+      },
+      {
+        "sample": 1760,
+        "candidates": [
+          {
+            "id": "programmed-contour",
+            "hz": 293.6681870678296,
+            "score": null,
+            "role": "melody",
+            "source_ref": null,
+            "confidence": null,
+            "sigma_log_hz": null,
+            "diagnostics": []
+          }
+        ],
+        "status": "observed",
+        "selected": "programmed-contour",
+        "ledger": [],
+        "onset": 0.0
+      },
+      {
+        "sample": 1920,
+        "candidates": [
+          {
+            "id": "programmed-contour",
+            "hz": 293.6681870678296,
+            "score": null,
+            "role": "melody",
+            "source_ref": null,
+            "confidence": null,
+            "sigma_log_hz": null,
+            "diagnostics": []
+          }
+        ],
+        "status": "observed",
+        "selected": "programmed-contour",
+        "ledger": [],
+        "onset": 0.0
+      },
+      {
+        "sample": 2080,
+        "candidates": [
+          {
+            "id": "programmed-contour",
+            "hz": 293.6681870678296,
+            "score": null,
+            "role": "melody",
+            "source_ref": null,
+            "confidence": null,
+            "sigma_log_hz": null,
+            "diagnostics": []
+          }
+        ],
+        "status": "observed",
+        "selected": "programmed-contour",
+        "ledger": [],
+        "onset": 0.0
+      },
+      {
+        "sample": 2240,
+        "candidates": [
+          {
+            "id": "programmed-contour",
+            "hz": 246.94452577939515,
+            "score": null,
+            "role": "melody",
+            "source_ref": null,
+            "confidence": null,
+            "sigma_log_hz": null,
+            "diagnostics": []
+          }
+        ],
+        "status": "observed",
+        "selected": "programmed-contour",
+        "ledger": [],
+        "onset": 1.0
+      },
+      {
+        "sample": 2400,
+        "candidates": [
+          {
+            "id": "programmed-contour",
+            "hz": 246.94452577939515,
+            "score": null,
+            "role": "melody",
+            "source_ref": null,
+            "confidence": null,
+            "sigma_log_hz": null,
+            "diagnostics": []
+          }
+        ],
+        "status": "observed",
+        "selected": "programmed-contour",
+        "ledger": [],
+        "onset": 0.0
+      },
+      {
+        "sample": 2560,
+        "candidates": [
+          {
+            "id": "programmed-contour",
+            "hz": 246.94452577939515,
+            "score": null,
+            "role": "melody",
+            "source_ref": null,
+            "confidence": null,
+            "sigma_log_hz": null,
+            "diagnostics": []
+          }
+        ],
+        "status": "observed",
+        "selected": "programmed-contour",
+        "ledger": [],
+        "onset": 0.0
+      },
+      {
+        "sample": 2720,
+        "candidates": [
+          {
+            "id": "programmed-contour",
+            "hz": 246.94452577939515,
+            "score": null,
+            "role": "melody",
+            "source_ref": null,
+            "confidence": null,
+            "sigma_log_hz": null,
+            "diagnostics": []
+          }
+        ],
+        "status": "observed",
+        "selected": "programmed-contour",
+        "ledger": [],
+        "onset": 0.0
+      },
+      {
+        "sample": 2880,
+        "candidates": [
+          {
+            "id": "programmed-contour",
+            "hz": 246.94452577939515,
+            "score": null,
+            "role": "melody",
+            "source_ref": null,
+            "confidence": null,
+            "sigma_log_hz": null,
+            "diagnostics": []
+          }
+        ],
+        "status": "observed",
+        "selected": "programmed-contour",
+        "ledger": [],
+        "onset": 0.0
+      },
+      {
+        "sample": 3040,
+        "candidates": [
+          {
+            "id": "programmed-contour",
+            "hz": 246.94452577939515,
+            "score": null,
+            "role": "melody",
+            "source_ref": null,
+            "confidence": null,
+            "sigma_log_hz": null,
+            "diagnostics": []
+          }
+        ],
+        "status": "observed",
+        "selected": "programmed-contour",
+        "ledger": [],
+        "onset": 0.0
+      },
+      {
+        "sample": 3200,
+        "candidates": [
+          {
+            "id": "programmed-contour",
+            "hz": 246.94452577939515,
+            "score": null,
+            "role": "melody",
+            "source_ref": null,
+            "confidence": null,
+            "sigma_log_hz": null,
+            "diagnostics": []
+          }
+        ],
+        "status": "observed",
+        "selected": "programmed-contour",
+        "ledger": [],
+        "onset": 0.0
+      },
+      {
+        "sample": 3360,
+        "candidates": [
+          {
+            "id": "programmed-contour",
+            "hz": 220.0025614686371,
+            "score": null,
+            "role": "melody",
+            "source_ref": null,
+            "confidence": null,
+            "sigma_log_hz": null,
+            "diagnostics": []
+          }
+        ],
+        "status": "observed",
+        "selected": "programmed-contour",
+        "ledger": [],
+        "onset": 1.0
+      },
+      {
+        "sample": 3520,
+        "candidates": [
+          {
+            "id": "programmed-contour",
+            "hz": 220.0025614686371,
+            "score": null,
+            "role": "melody",
+            "source_ref": null,
+            "confidence": null,
+            "sigma_log_hz": null,
+            "diagnostics": []
+          }
+        ],
+        "status": "observed",
+        "selected": "programmed-contour",
+        "ledger": [],
+        "onset": 0.0
+      },
+      {
+        "sample": 3680,
+        "candidates": [
+          {
+            "id": "programmed-contour",
+            "hz": 220.0025614686371,
+            "score": null,
+            "role": "melody",
+            "source_ref": null,
+            "confidence": null,
+            "sigma_log_hz": null,
+            "diagnostics": []
+          }
+        ],
+        "status": "observed",
+        "selected": "programmed-contour",
+        "ledger": [],
+        "onset": 0.0
+      },
+      {
+        "sample": 3840,
+        "candidates": [
+          {
+            "id": "programmed-contour",
+            "hz": 220.0025614686371,
+            "score": null,
+            "role": "melody",
+            "source_ref": null,
+            "confidence": null,
+            "sigma_log_hz": null,
+            "diagnostics": []
+          }
+        ],
+        "status": "observed",
+        "selected": "programmed-contour",
+        "ledger": [],
+        "onset": 0.0
+      },
+      {
+        "sample": 4000,
+        "candidates": [
+          {
+            "id": "programmed-contour",
+            "hz": 220.0025614686371,
+            "score": null,
+            "role": "melody",
+            "source_ref": null,
+            "confidence": null,
+            "sigma_log_hz": null,
+            "diagnostics": []
+          }
+        ],
+        "status": "observed",
+        "selected": "programmed-contour",
+        "ledger": [],
+        "onset": 0.0
+      },
+      {
+        "sample": 4160,
+        "candidates": [
+          {
+            "id": "programmed-contour",
+            "hz": 220.0025614686371,
+            "score": null,
+            "role": "melody",
+            "source_ref": null,
+            "confidence": null,
+            "sigma_log_hz": null,
+            "diagnostics": []
+          }
+        ],
+        "status": "observed",
+        "selected": "programmed-contour",
+        "ledger": [],
+        "onset": 0.0
+      },
+      {
+        "sample": 4320,
+        "candidates": [
+          {
+            "id": "programmed-contour",
+            "hz": 220.0025614686371,
+            "score": null,
+            "role": "melody",
+            "source_ref": null,
+            "confidence": null,
+            "sigma_log_hz": null,
+            "diagnostics": []
+          }
+        ],
+        "status": "observed",
+        "selected": "programmed-contour",
+        "ledger": [],
+        "onset": 0.0
+      }
+    ],
+    "estimator": "programmed synthetic contour",
+    "revision": "V-demo-1",
+    "score_semantics": "ordering-only",
+    "confidence_semantics": "missing",
+    "drones": [
+      {
+        "id": "generated-fundamental",
+        "hz": 98.0,
+        "score": null,
+        "provenance": "procedural drone"
+      }
+    ]
+  },
+  "working_packet": null,
+  "continuous": [
+    {
+      "sample": 0,
+      "estimator_f0_hz": 196.0,
+      "conditional_f0_hz": 196.0,
+      "conditional_cents": 0.0,
+      "tonic_path": "supplied"
+    },
+    {
+      "sample": 160,
+      "estimator_f0_hz": 196.0,
+      "conditional_f0_hz": 196.0,
+      "conditional_cents": 0.0,
+      "tonic_path": "supplied"
+    },
+    {
+      "sample": 320,
+      "estimator_f0_hz": 196.0,
+      "conditional_f0_hz": 196.0,
+      "conditional_cents": 0.0,
+      "tonic_path": "supplied"
+    },
+    {
+      "sample": 480,
+      "estimator_f0_hz": 196.0,
+      "conditional_f0_hz": 196.0,
+      "conditional_cents": 0.0,
+      "tonic_path": "supplied"
+    },
+    {
+      "sample": 640,
+      "estimator_f0_hz": 196.0,
+      "conditional_f0_hz": 196.0,
+      "conditional_cents": 0.0,
+      "tonic_path": "supplied"
+    },
+    {
+      "sample": 800,
+      "estimator_f0_hz": 196.0,
+      "conditional_f0_hz": 196.0,
+      "conditional_cents": 0.0,
+      "tonic_path": "supplied"
+    },
+    {
+      "sample": 960,
+      "estimator_f0_hz": 196.0,
+      "conditional_f0_hz": 196.0,
+      "conditional_cents": 0.0,
+      "tonic_path": "supplied"
+    },
+    {
+      "sample": 1120,
+      "estimator_f0_hz": 293.6681870678296,
+      "conditional_f0_hz": 293.6681870678296,
+      "conditional_cents": 700.0000000000003,
+      "tonic_path": "supplied"
+    },
+    {
+      "sample": 1280,
+      "estimator_f0_hz": 293.6681870678296,
+      "conditional_f0_hz": 293.6681870678296,
+      "conditional_cents": 700.0000000000003,
+      "tonic_path": "supplied"
+    },
+    {
+      "sample": 1440,
+      "estimator_f0_hz": 293.6681870678296,
+      "conditional_f0_hz": 293.6681870678296,
+      "conditional_cents": 700.0000000000003,
+      "tonic_path": "supplied"
+    },
+    {
+      "sample": 1600,
+      "estimator_f0_hz": 293.6681870678296,
+      "conditional_f0_hz": 293.6681870678296,
+      "conditional_cents": 700.0000000000003,
+      "tonic_path": "supplied"
+    },
+    {
+      "sample": 1760,
+      "estimator_f0_hz": 293.6681870678296,
+      "conditional_f0_hz": 293.6681870678296,
+      "conditional_cents": 700.0000000000003,
+      "tonic_path": "supplied"
+    },
+    {
+      "sample": 1920,
+      "estimator_f0_hz": 293.6681870678296,
+      "conditional_f0_hz": 293.6681870678296,
+      "conditional_cents": 700.0000000000003,
+      "tonic_path": "supplied"
+    },
+    {
+      "sample": 2080,
+      "estimator_f0_hz": 293.6681870678296,
+      "conditional_f0_hz": 293.6681870678296,
+      "conditional_cents": 700.0000000000003,
+      "tonic_path": "supplied"
+    },
+    {
+      "sample": 2240,
+      "estimator_f0_hz": 246.94452577939515,
+      "conditional_f0_hz": 246.94452577939515,
+      "conditional_cents": 400.0000000000011,
+      "tonic_path": "supplied"
+    },
+    {
+      "sample": 2400,
+      "estimator_f0_hz": 246.94452577939515,
+      "conditional_f0_hz": 246.94452577939515,
+      "conditional_cents": 400.0000000000011,
+      "tonic_path": "supplied"
+    },
+    {
+      "sample": 2560,
+      "estimator_f0_hz": 246.94452577939515,
+      "conditional_f0_hz": 246.94452577939515,
+      "conditional_cents": 400.0000000000011,
+      "tonic_path": "supplied"
+    },
+    {
+      "sample": 2720,
+      "estimator_f0_hz": 246.94452577939515,
+      "conditional_f0_hz": 246.94452577939515,
+      "conditional_cents": 400.0000000000011,
+      "tonic_path": "supplied"
+    },
+    {
+      "sample": 2880,
+      "estimator_f0_hz": 246.94452577939515,
+      "conditional_f0_hz": 246.94452577939515,
+      "conditional_cents": 400.0000000000011,
+      "tonic_path": "supplied"
+    },
+    {
+      "sample": 3040,
+      "estimator_f0_hz": 246.94452577939515,
+      "conditional_f0_hz": 246.94452577939515,
+      "conditional_cents": 400.0000000000011,
+      "tonic_path": "supplied"
+    },
+    {
+      "sample": 3200,
+      "estimator_f0_hz": 246.94452577939515,
+      "conditional_f0_hz": 246.94452577939515,
+      "conditional_cents": 400.0000000000011,
+      "tonic_path": "supplied"
+    },
+    {
+      "sample": 3360,
+      "estimator_f0_hz": 220.0025614686371,
+      "conditional_f0_hz": 220.0025614686371,
+      "conditional_cents": 200.00000000000054,
+      "tonic_path": "supplied"
+    },
+    {
+      "sample": 3520,
+      "estimator_f0_hz": 220.0025614686371,
+      "conditional_f0_hz": 220.0025614686371,
+      "conditional_cents": 200.00000000000054,
+      "tonic_path": "supplied"
+    },
+    {
+      "sample": 3680,
+      "estimator_f0_hz": 220.0025614686371,
+      "conditional_f0_hz": 220.0025614686371,
+      "conditional_cents": 200.00000000000054,
+      "tonic_path": "supplied"
+    },
+    {
+      "sample": 3840,
+      "estimator_f0_hz": 220.0025614686371,
+      "conditional_f0_hz": 220.0025614686371,
+      "conditional_cents": 200.00000000000054,
+      "tonic_path": "supplied"
+    },
+    {
+      "sample": 4000,
+      "estimator_f0_hz": 220.0025614686371,
+      "conditional_f0_hz": 220.0025614686371,
+      "conditional_cents": 200.00000000000054,
+      "tonic_path": "supplied"
+    },
+    {
+      "sample": 4160,
+      "estimator_f0_hz": 220.0025614686371,
+      "conditional_f0_hz": 220.0025614686371,
+      "conditional_cents": 200.00000000000054,
+      "tonic_path": "supplied"
+    },
+    {
+      "sample": 4320,
+      "estimator_f0_hz": 220.0025614686371,
+      "conditional_f0_hz": 220.0025614686371,
+      "conditional_cents": 200.00000000000054,
+      "tonic_path": "supplied"
+    }
+  ],
+  "support": {
+    "musical_path_present": true,
+    "frames": [
+      {
+        "sample": 0,
+        "status": "retained-candidate",
+        "matched_candidate": "programmed-contour",
+        "candidate_roles": [
+          "melody"
+        ]
+      },
+      {
+        "sample": 160,
+        "status": "retained-candidate",
+        "matched_candidate": "programmed-contour",
+        "candidate_roles": [
+          "melody"
+        ]
+      },
+      {
+        "sample": 320,
+        "status": "retained-candidate",
+        "matched_candidate": "programmed-contour",
+        "candidate_roles": [
+          "melody"
+        ]
+      },
+      {
+        "sample": 480,
+        "status": "retained-candidate",
+        "matched_candidate": "programmed-contour",
+        "candidate_roles": [
+          "melody"
+        ]
+      },
+      {
+        "sample": 640,
+        "status": "retained-candidate",
+        "matched_candidate": "programmed-contour",
+        "candidate_roles": [
+          "melody"
+        ]
+      },
+      {
+        "sample": 800,
+        "status": "retained-candidate",
+        "matched_candidate": "programmed-contour",
+        "candidate_roles": [
+          "melody"
+        ]
+      },
+      {
+        "sample": 960,
+        "status": "retained-candidate",
+        "matched_candidate": "programmed-contour",
+        "candidate_roles": [
+          "melody"
+        ]
+      },
+      {
+        "sample": 1120,
+        "status": "retained-candidate",
+        "matched_candidate": "programmed-contour",
+        "candidate_roles": [
+          "melody"
+        ]
+      },
+      {
+        "sample": 1280,
+        "status": "retained-candidate",
+        "matched_candidate": "programmed-contour",
+        "candidate_roles": [
+          "melody"
+        ]
+      },
+      {
+        "sample": 1440,
+        "status": "retained-candidate",
+        "matched_candidate": "programmed-contour",
+        "candidate_roles": [
+          "melody"
+        ]
+      },
+      {
+        "sample": 1600,
+        "status": "retained-candidate",
+        "matched_candidate": "programmed-contour",
+        "candidate_roles": [
+          "melody"
+        ]
+      },
+      {
+        "sample": 1760,
+        "status": "retained-candidate",
+        "matched_candidate": "programmed-contour",
+        "candidate_roles": [
+          "melody"
+        ]
+      },
+      {
+        "sample": 1920,
+        "status": "retained-candidate",
+        "matched_candidate": "programmed-contour",
+        "candidate_roles": [
+          "melody"
+        ]
+      },
+      {
+        "sample": 2080,
+        "status": "retained-candidate",
+        "matched_candidate": "programmed-contour",
+        "candidate_roles": [
+          "melody"
+        ]
+      },
+      {
+        "sample": 2240,
+        "status": "retained-candidate",
+        "matched_candidate": "programmed-contour",
+        "candidate_roles": [
+          "melody"
+        ]
+      },
+      {
+        "sample": 2400,
+        "status": "retained-candidate",
+        "matched_candidate": "programmed-contour",
+        "candidate_roles": [
+          "melody"
+        ]
+      },
+      {
+        "sample": 2560,
+        "status": "retained-candidate",
+        "matched_candidate": "programmed-contour",
+        "candidate_roles": [
+          "melody"
+        ]
+      },
+      {
+        "sample": 2720,
+        "status": "retained-candidate",
+        "matched_candidate": "programmed-contour",
+        "candidate_roles": [
+          "melody"
+        ]
+      },
+      {
+        "sample": 2880,
+        "status": "retained-candidate",
+        "matched_candidate": "programmed-contour",
+        "candidate_roles": [
+          "melody"
+        ]
+      },
+      {
+        "sample": 3040,
+        "status": "retained-candidate",
+        "matched_candidate": "programmed-contour",
+        "candidate_roles": [
+          "melody"
+        ]
+      },
+      {
+        "sample": 3200,
+        "status": "retained-candidate",
+        "matched_candidate": "programmed-contour",
+        "candidate_roles": [
+          "melody"
+        ]
+      },
+      {
+        "sample": 3360,
+        "status": "retained-candidate",
+        "matched_candidate": "programmed-contour",
+        "candidate_roles": [
+          "melody"
+        ]
+      },
+      {
+        "sample": 3520,
+        "status": "retained-candidate",
+        "matched_candidate": "programmed-contour",
+        "candidate_roles": [
+          "melody"
+        ]
+      },
+      {
+        "sample": 3680,
+        "status": "retained-candidate",
+        "matched_candidate": "programmed-contour",
+        "candidate_roles": [
+          "melody"
+        ]
+      },
+      {
+        "sample": 3840,
+        "status": "retained-candidate",
+        "matched_candidate": "programmed-contour",
+        "candidate_roles": [
+          "melody"
+        ]
+      },
+      {
+        "sample": 4000,
+        "status": "retained-candidate",
+        "matched_candidate": "programmed-contour",
+        "candidate_roles": [
+          "melody"
+        ]
+      },
+      {
+        "sample": 4160,
+        "status": "retained-candidate",
+        "matched_candidate": "programmed-contour",
+        "candidate_roles": [
+          "melody"
+        ]
+      },
+      {
+        "sample": 4320,
+        "status": "retained-candidate",
+        "matched_candidate": "programmed-contour",
+        "candidate_roles": [
+          "melody"
+        ]
+      }
+    ],
+    "event_support": [
+      {
+        "event": "event-0",
+        "source_span": [
+          0,
+          1040
+        ],
+        "frame_count": 7,
+        "support_counts": {
+          "retained-candidate": 7
+        },
+        "has_inferred_or_missing_part": false
+      },
+      {
+        "event": "event-1",
+        "source_span": [
+          1040,
+          2160
+        ],
+        "frame_count": 7,
+        "support_counts": {
+          "retained-candidate": 7
+        },
+        "has_inferred_or_missing_part": false
+      },
+      {
+        "event": "event-2",
+        "source_span": [
+          2160,
+          3280
+        ],
+        "frame_count": 7,
+        "support_counts": {
+          "retained-candidate": 7
+        },
+        "has_inferred_or_missing_part": false
+      },
+      {
+        "event": "event-3",
+        "source_span": [
+          3280,
+          4480
+        ],
+        "frame_count": 7,
+        "support_counts": {
+          "retained-candidate": 7
+        },
+        "has_inferred_or_missing_part": false
+      }
+    ],
+    "omission_semantics": "Candidate omission requires a pitch reference; a nonempty list alone is not evidence of completeness."
+  },
+  "provenance": {
+    "source_sha256": "0fc1c1678694f1d20d08692318782a87b3d07aa358d4fe995dda9f8fb0229d0d",
+    "evidence_origin": "generated known contour",
+    "audio_origin": "original procedural harmonic synthesis",
+    "version": "V-demo-1"
+  }
+}

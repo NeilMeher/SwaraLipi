@@ -1,0 +1,28 @@
+@charset "UTF-8";
+.publication .mast {min-height:70px}
+.publication .mast nav{display:flex;align-items:center;gap:25px}
+.publication .mast nav a{color:#fff4e7;text-decoration:none;font-size:13px}
+.publication main{max-width:1250px}
+.introduction{display:grid;grid-template-columns:minmax(0,3fr) minmax(185px,1fr);gap:40px;align-items:end;padding:38px 0 33px}
+.introduction h1{max-width:760px;font-size:clamp(41px,6vw,80px);line-height:.99;margin:16px 0 18px}
+.lede{max-width:560px;font-size:clamp(15px,2vw,20px);line-height:1.55;color:var(--muted)}
+.intro-actions{display:flex;gap:18px;align-items:center;margin-top:24px;flex-wrap:wrap;font-size:14px}
+.launch{padding:10px 13px;border:1px solid #a86a58;border-radius:5px;display:inline-block;text-decoration:none}
+.launch.filled{background:var(--rust);color:var(--panel);font-weight:650}
+.launch.filled:hover{background:var(--rust-deep)}
+.intro-actions>a:not(.launch),.publication .inline,.publication figcaption a,.publication-foot a{color:var(--rust-deep);text-underline-offset:3px}
+.intro-aside{border-left:1px solid #cdb9a6;padding:8px 0 3px 20px}
+.intro-aside p:nth-child(2){color:var(--muted);font-size:13px;line-height:1.5;margin:6px 0 11px}
+.intro-aside span{font-size:28px;color:var(--rust-deep)}
+.studio-figure{margin:0 0 40px}
+.studio-figure a:first-child{display:block}
+.studio-figure img{width:100%;height:auto;border:1px solid var(--line);display:block}
+.studio-figure figcaption{padding:8px 0;color:var(--muted);font-size:12px}
+.publication-section{border-top:1px solid #d7c7b8;display:grid;grid-template-columns:1fr 1.4fr;gap:36px;padding:23px 0}
+.publication-section h2{font:normal clamp(25px,3vw,39px)/1.06 Georgia,serif;max-width:380px;margin-top:5px}
+.publication-section article{margin-bottom:17px}
+.publication-section h3{font-size:15px;margin-bottom:4px}
+.publication-section p:not(.kicker){color:var(--muted);line-height:1.55;font-size:14px}
+.publication-section code{font-size:12px;background:var(--blush);overflow-wrap:anywhere}
+.publication-foot{border-top:1px solid var(--line);padding:16px clamp(17px,5vw,75px);flex-wrap:wrap;align-items:center}
+@media(max-width:650px){.introduction,.publication-section{grid-template-columns:1fr;gap:15px}.introduction{padding:15px 0 22px}.intro-aside{display:none}.publication .mast nav{gap:12px}.publication .mast nav a{font-size:11px}.publication-foot{justify-content:flex-start}}

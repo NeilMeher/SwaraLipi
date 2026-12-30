@@ -1,0 +1,59 @@
+{
+  "id": "MAHASUTRA-ENGINE-II-01",
+  "rate": 8000,
+  "hop_samples": 80,
+  "window_ms": [
+    25,
+    50,
+    85
+  ],
+  "fft_samples": 4096,
+  "pitch_min_hz": 85,
+  "pitch_max_hz": 720,
+  "grid_cents": 20,
+  "harmonics": 6,
+  "candidate_count": 8,
+  "candidate_separation_cents": 45,
+  "source_ambiguity_cents": 55,
+  "energy_floor_db": -46,
+  "periodicity_floor": 0.3,
+  "source_min_gain": 0.035,
+  "source_pair_weight": 0.52,
+  "persistence_penalty": 0.24,
+  "short_window_weight": 0.55,
+  "melody_jump_cost": 0.65,
+  "melody_unvoiced_score": 0.31,
+  "primary_tonic_range_hz": [
+    85,
+    350
+  ],
+  "note_sigma_cents": 45,
+  "segment_penalty": 0.9,
+  "event_top_k": 3,
+  "max_segment_frames": 65,
+  "max_states_per_segment": 4,
+  "min_spacing_between_cut_frames": 2,
+  "seed": 476387,
+  "replicates_per_stratum": 5,
+  "synthetic_strata": [
+    "clean",
+    "sustained_loud_drone",
+    "missing_fundamental",
+    "unison",
+    "crossing",
+    "accompaniment",
+    "rapid_legato",
+    "speed_drift"
+  ],
+  "routes": [
+    "autocorrelation",
+    "cepstrum",
+    "multi_frame",
+    "multi_track",
+    "adaptive",
+    "inferred_drone",
+    "oracle_drone",
+    "wrong_drone",
+    "competing_union_neutral_path"
+  ]
+}

@@ -1,0 +1,921 @@
+{
+  "schema": "mahasutra-analysis-v1",
+  "source": {
+    "id": "synthetic-taan",
+    "sha256": "f7142833a0babfb28b03d8239c1f935610153592e6ecc9ce620009d31afbf009",
+    "sample_rate": 8000,
+    "sample_count": 4320,
+    "span": [
+      0,
+      4320
+    ]
+  },
+  "clock": {
+    "coordinate": "original-sample",
+    "span_semantics": "start-inclusive/end-exclusive",
+    "time_unit": "sample",
+    "mapping": "identity"
+  },
+  "engine": "mahasutra-v-reference-1",
+  "config_sha256": "956d84769fdd40f0e3b41ce3f2aa9da72e835e75e52e7c1d369e8069a4de9e31",
+  "analysis_inputs": {
+    "source": {
+      "id": "synthetic-taan",
+      "sha256": "f7142833a0babfb28b03d8239c1f935610153592e6ecc9ce620009d31afbf009",
+      "sample_rate": 8000,
+      "sample_count": 4320,
+      "span": [
+        0,
+        4320
+      ]
+    },
+    "sa_anchors": [
+      [
+        0,
+        196.0
+      ]
+    ],
+    "profiles": [
+      {
+        "id": "deliberately-wrong-class-set",
+        "active": [
+          "r",
+          "M",
+          "d"
+        ],
+        "weight": 1.0
+      }
+    ],
+    "corrections": []
+  },
+  "evidence_sha256": "73398f694d69ff4ac68879694174c0d7781ea286e53b58b80c2d839a7eb8712f",
+  "artifacts": {
+    "schema": "mahasutra-evidence-artifacts-v1",
+    "sha256": "29fc6029d8b4681052eb0896669e03d0bda572d8c5b061fb6d8bae9eda18cd7e"
+  },
+  "hypotheses": {
+    "tonics": [
+      {
+        "id": "supplied",
+        "anchors": [
+          [
+            0,
+            196.0,
+            0.0
+          ]
+        ],
+        "status": "user-confirmed",
+        "branch_cost": 0,
+        "pitch_class_group": "pc-0",
+        "octave_relative_to_group_reference": 0,
+        "octave_status": "user-confirmed",
+        "provenance": {
+          "method": "user-confirmed"
+        }
+      }
+    ],
+    "alternatives": [
+      {
+        "cost": 4.4960000000000155,
+        "tonic": "supplied",
+        "raga": "unknown",
+        "rhythm": "unknown",
+        "events": [
+          {
+            "id": "event-0",
+            "start": 0,
+            "end": 400,
+            "state": "nucleus",
+            "coordinate": 0,
+            "swara": "S",
+            "register": 0,
+            "boundary_support": [
+              0,
+              320
+            ],
+            "boundary_uncertainty": "candidate chart; no calibrated interval",
+            "intonation": {
+              "target_cents": 0,
+              "observed_cents": 0.0,
+              "semantics": "relative target given tonic"
+            },
+            "rhythm": null
+          },
+          {
+            "id": "event-1",
+            "start": 400,
+            "end": 880,
+            "state": "nucleus",
+            "coordinate": 2,
+            "swara": "R",
+            "register": 0,
+            "boundary_support": [
+              480,
+              800
+            ],
+            "boundary_uncertainty": "candidate chart; no calibrated interval",
+            "intonation": {
+              "target_cents": 200,
+              "observed_cents": 200.00000000000054,
+              "semantics": "relative target given tonic"
+            },
+            "rhythm": null
+          },
+          {
+            "id": "event-2",
+            "start": 880,
+            "end": 1360,
+            "state": "nucleus",
+            "coordinate": 7,
+            "swara": "P",
+            "register": 0,
+            "boundary_support": [
+              960,
+              1280
+            ],
+            "boundary_uncertainty": "candidate chart; no calibrated interval",
+            "intonation": {
+              "target_cents": 700,
+              "observed_cents": 700.0000000000003,
+              "semantics": "relative target given tonic"
+            },
+            "rhythm": null
+          },
+          {
+            "id": "event-3",
+            "start": 1360,
+            "end": 1840,
+            "state": "nucleus",
+            "coordinate": 4,
+            "swara": "G",
+            "register": 0,
+            "boundary_support": [
+              1440,
+              1760
+            ],
+            "boundary_uncertainty": "candidate chart; no calibrated interval",
+            "intonation": {
+              "target_cents": 400,
+              "observed_cents": 400.0000000000011,
+              "semantics": "relative target given tonic"
+            },
+            "rhythm": null
+          },
+          {
+            "id": "event-4",
+            "start": 1840,
+            "end": 2320,
+            "state": "nucleus",
+            "coordinate": 9,
+            "swara": "D",
+            "register": 0,
+            "boundary_support": [
+              1920,
+              2240
+            ],
+            "boundary_uncertainty": "candidate chart; no calibrated interval",
+            "intonation": {
+              "target_cents": 900,
+              "observed_cents": 900.0000000000009,
+              "semantics": "relative target given tonic"
+            },
+            "rhythm": null
+          },
+          {
+            "id": "event-5",
+            "start": 2320,
+            "end": 2800,
+            "state": "nucleus",
+            "coordinate": 7,
+            "swara": "P",
+            "register": 0,
+            "boundary_support": [
+              2400,
+              2720
+            ],
+            "boundary_uncertainty": "candidate chart; no calibrated interval",
+            "intonation": {
+              "target_cents": 700,
+              "observed_cents": 700.0000000000003,
+              "semantics": "relative target given tonic"
+            },
+            "rhythm": null
+          },
+          {
+            "id": "event-6",
+            "start": 2800,
+            "end": 3280,
+            "state": "nucleus",
+            "coordinate": 12,
+            "swara": "S",
+            "register": 1,
+            "boundary_support": [
+              2880,
+              3200
+            ],
+            "boundary_uncertainty": "candidate chart; no calibrated interval",
+            "intonation": {
+              "target_cents": 1200,
+              "observed_cents": 1200.0000000000002,
+              "semantics": "relative target given tonic"
+            },
+            "rhythm": null
+          },
+          {
+            "id": "event-7",
+            "start": 3280,
+            "end": 3760,
+            "state": "nucleus",
+            "coordinate": 4,
+            "swara": "G",
+            "register": 0,
+            "boundary_support": [
+              3360,
+              3680
+            ],
+            "boundary_uncertainty": "candidate chart; no calibrated interval",
+            "intonation": {
+              "target_cents": 400,
+              "observed_cents": 400.0000000000011,
+              "semantics": "relative target given tonic"
+            },
+            "rhythm": null
+          },
+          {
+            "id": "event-8",
+            "start": 3760,
+            "end": 4320,
+            "state": "nucleus",
+            "coordinate": 2,
+            "swara": "R",
+            "register": 0,
+            "boundary_support": [
+              3840,
+              4160
+            ],
+            "boundary_uncertainty": "candidate chart; no calibrated interval",
+            "intonation": {
+              "target_cents": 200,
+              "observed_cents": 200.00000000000054,
+              "semantics": "relative target given tonic"
+            },
+            "rhythm": null
+          }
+        ],
+        "candidate_indexes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "relative_cents": [
+          0.0,
+          0.0,
+          0.0,
+          200.00000000000054,
+          200.00000000000054,
+          200.00000000000054,
+          700.0000000000003,
+          700.0000000000003,
+          700.0000000000003,
+          400.0000000000011,
+          400.0000000000011,
+          400.0000000000011,
+          900.0000000000009,
+          900.0000000000009,
+          900.0000000000009,
+          700.0000000000003,
+          700.0000000000003,
+          700.0000000000003,
+          1200.0000000000002,
+          1200.0000000000002,
+          1200.0000000000002,
+          400.0000000000011,
+          400.0000000000011,
+          400.0000000000011,
+          200.00000000000054,
+          200.00000000000054,
+          200.00000000000054
+        ],
+        "gestures": [],
+        "tihai_candidates": [],
+        "id": "supplied:0",
+        "group": "pc-0",
+        "neutral_cost": 4.4960000000000155,
+        "contextual_adjustment": -0.0,
+        "contextual_rank_cost": 4.4960000000000155,
+        "context_hint": null,
+        "conditioned_on": "supplied",
+        "support_evidence_sha256": "73398f694d69ff4ac68879694174c0d7781ea286e53b58b80c2d839a7eb8712f"
+      },
+      {
+        "cost": 5.626000000000015,
+        "tonic": "supplied",
+        "raga": "unknown",
+        "rhythm": "unknown",
+        "events": [
+          {
+            "id": "event-0",
+            "start": 0,
+            "end": 400,
+            "state": "nucleus",
+            "coordinate": 0,
+            "swara": "S",
+            "register": 0,
+            "boundary_support": [
+              0,
+              320
+            ],
+            "boundary_uncertainty": "candidate chart; no calibrated interval",
+            "intonation": {
+              "target_cents": 0,
+              "observed_cents": 0.0,
+              "semantics": "relative target given tonic"
+            },
+            "rhythm": null
+          },
+          {
+            "id": "event-1",
+            "start": 400,
+            "end": 880,
+            "state": "nucleus",
+            "coordinate": 2,
+            "swara": "R",
+            "register": 0,
+            "boundary_support": [
+              480,
+              800
+            ],
+            "boundary_uncertainty": "candidate chart; no calibrated interval",
+            "intonation": {
+              "target_cents": 200,
+              "observed_cents": 200.00000000000054,
+              "semantics": "relative target given tonic"
+            },
+            "rhythm": null
+          },
+          {
+            "id": "event-2",
+            "start": 880,
+            "end": 1360,
+            "state": "nucleus",
+            "coordinate": 7,
+            "swara": "P",
+            "register": 0,
+            "boundary_support": [
+              960,
+              1280
+            ],
+            "boundary_uncertainty": "candidate chart; no calibrated interval",
+            "intonation": {
+              "target_cents": 700,
+              "observed_cents": 700.0000000000003,
+              "semantics": "relative target given tonic"
+            },
+            "rhythm": null
+          },
+          {
+            "id": "event-3",
+            "start": 1360,
+            "end": 1840,
+            "state": "nucleus",
+            "coordinate": 4,
+            "swara": "G",
+            "register": 0,
+            "boundary_support": [
+              1440,
+              1760
+            ],
+            "boundary_uncertainty": "candidate chart; no calibrated interval",
+            "intonation": {
+              "target_cents": 400,
+              "observed_cents": 400.0000000000011,
+              "semantics": "relative target given tonic"
+            },
+            "rhythm": null
+          },
+          {
+            "id": "event-4",
+            "start": 1840,
+            "end": 2320,
+            "state": "nucleus",
+            "coordinate": 9,
+            "swara": "D",
+            "register": 0,
+            "boundary_support": [
+              1920,
+              2240
+            ],
+            "boundary_uncertainty": "candidate chart; no calibrated interval",
+            "intonation": {
+              "target_cents": 900,
+              "observed_cents": 900.0000000000009,
+              "semantics": "relative target given tonic"
+            },
+            "rhythm": null
+          },
+          {
+            "id": "event-5",
+            "start": 2320,
+            "end": 2800,
+            "state": "nucleus",
+            "coordinate": 7,
+            "swara": "P",
+            "register": 0,
+            "boundary_support": [
+              2400,
+              2720
+            ],
+            "boundary_uncertainty": "candidate chart; no calibrated interval",
+            "intonation": {
+              "target_cents": 700,
+              "observed_cents": 700.0000000000003,
+              "semantics": "relative target given tonic"
+            },
+            "rhythm": null
+          },
+          {
+            "id": "event-6",
+            "start": 2800,
+            "end": 3280,
+            "state": "nucleus",
+            "coordinate": 12,
+            "swara": "S",
+            "register": 1,
+            "boundary_support": [
+              2880,
+              3200
+            ],
+            "boundary_uncertainty": "candidate chart; no calibrated interval",
+            "intonation": {
+              "target_cents": 1200,
+              "observed_cents": 1200.0000000000002,
+              "semantics": "relative target given tonic"
+            },
+            "rhythm": null
+          },
+          {
+            "id": "event-7",
+            "start": 3280,
+            "end": 3760,
+            "state": "nucleus",
+            "coordinate": 4,
+            "swara": "G",
+            "register": 0,
+            "boundary_support": [
+              3360,
+              3680
+            ],
+            "boundary_uncertainty": "candidate chart; no calibrated interval",
+            "intonation": {
+              "target_cents": 400,
+              "observed_cents": 400.0000000000011,
+              "semantics": "relative target given tonic"
+            },
+            "rhythm": null
+          },
+          {
+            "id": "event-8",
+            "start": 3760,
+            "end": 3920,
+            "state": "nucleus",
+            "coordinate": 2,
+            "swara": "R",
+            "register": 0,
+            "boundary_support": [
+              3840,
+              3840
+            ],
+            "boundary_uncertainty": "candidate chart; no calibrated interval",
+            "intonation": {
+              "target_cents": 200,
+              "observed_cents": 200.00000000000054,
+              "semantics": "relative target given tonic"
+            },
+            "rhythm": null
+          },
+          {
+            "id": "event-9",
+            "start": 3920,
+            "end": 4320,
+            "state": "nucleus",
+            "coordinate": 2,
+            "swara": "R",
+            "register": 0,
+            "boundary_support": [
+              4000,
+              4160
+            ],
+            "boundary_uncertainty": "candidate chart; no calibrated interval",
+            "intonation": {
+              "target_cents": 200,
+              "observed_cents": 200.00000000000054,
+              "semantics": "relative target given tonic"
+            },
+            "rhythm": null
+          }
+        ],
+        "candidate_indexes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "relative_cents": [
+          0.0,
+          0.0,
+          0.0,
+          200.00000000000054,
+          200.00000000000054,
+          200.00000000000054,
+          700.0000000000003,
+          700.0000000000003,
+          700.0000000000003,
+          400.0000000000011,
+          400.0000000000011,
+          400.0000000000011,
+          900.0000000000009,
+          900.0000000000009,
+          900.0000000000009,
+          700.0000000000003,
+          700.0000000000003,
+          700.0000000000003,
+          1200.0000000000002,
+          1200.0000000000002,
+          1200.0000000000002,
+          400.0000000000011,
+          400.0000000000011,
+          400.0000000000011,
+          200.00000000000054,
+          200.00000000000054,
+          200.00000000000054
+        ],
+        "gestures": [],
+        "tihai_candidates": [],
+        "id": "supplied:1",
+        "group": "pc-0",
+        "neutral_cost": 5.626000000000015,
+        "contextual_adjustment": -0.0,
+        "contextual_rank_cost": 5.626000000000015,
+        "context_hint": null,
+        "conditioned_on": "supplied",
+        "support_evidence_sha256": "73398f694d69ff4ac68879694174c0d7781ea286e53b58b80c2d839a7eb8712f"
+      }
+    ],
+    "absolute_path_id": "supplied:0",
+    "display_path_id": "supplied:0",
+    "acoustic_path_id": "supplied:0",
+    "tonic_status": "confirmed",
+    "hypotheses_omitted": 0,
+    "score_semantics": "uncalibrated costs on a common scale; grouped paths are conditional"
+  },
+  "notation": {
+    "style": "roman",
+    "recording": "synthetic-taan",
+    "rows": [
+      {
+        "id": "event-0",
+        "start": 0,
+        "end": 400,
+        "swara": "S",
+        "register": 0,
+        "state": "nucleus",
+        "glyph": "S(+0)",
+        "rhythm": null
+      },
+      {
+        "id": "event-1",
+        "start": 400,
+        "end": 880,
+        "swara": "R",
+        "register": 0,
+        "state": "nucleus",
+        "glyph": "R(+0)",
+        "rhythm": null
+      },
+      {
+        "id": "event-2",
+        "start": 880,
+        "end": 1360,
+        "swara": "P",
+        "register": 0,
+        "state": "nucleus",
+        "glyph": "P(+0)",
+        "rhythm": null
+      },
+      {
+        "id": "event-3",
+        "start": 1360,
+        "end": 1840,
+        "swara": "G",
+        "register": 0,
+        "state": "nucleus",
+        "glyph": "G(+0)",
+        "rhythm": null
+      },
+      {
+        "id": "event-4",
+        "start": 1840,
+        "end": 2320,
+        "swara": "D",
+        "register": 0,
+        "state": "nucleus",
+        "glyph": "D(+0)",
+        "rhythm": null
+      },
+      {
+        "id": "event-5",
+        "start": 2320,
+        "end": 2800,
+        "swara": "P",
+        "register": 0,
+        "state": "nucleus",
+        "glyph": "P(+0)",
+        "rhythm": null
+      },
+      {
+        "id": "event-6",
+        "start": 2800,
+        "end": 3280,
+        "swara": "S",
+        "register": 1,
+        "state": "nucleus",
+        "glyph": "S(+1)",
+        "rhythm": null
+      },
+      {
+        "id": "event-7",
+        "start": 3280,
+        "end": 3760,
+        "swara": "G",
+        "register": 0,
+        "state": "nucleus",
+        "glyph": "G(+0)",
+        "rhythm": null
+      },
+      {
+        "id": "event-8",
+        "start": 3760,
+        "end": 4320,
+        "swara": "R",
+        "register": 0,
+        "state": "nucleus",
+        "glyph": "R(+0)",
+        "rhythm": null
+      }
+    ],
+    "text": "Roman Sargam\nOriginal seconds and source samples. ? unresolved, \u219d bridge. Tempo labels are hypotheses.\n\nevent-0 | 0.0000\u20130.0500 s | S(+0)\nevent-1 | 0.0500\u20130.1100 s | R(+0)\nevent-2 | 0.1100\u20130.1700 s | P(+0)\nevent-3 | 0.1700\u20130.2300 s | G(+0)\nevent-4 | 0.2300\u20130.2900 s | D(+0)\nevent-5 | 0.2900\u20130.3500 s | P(+0)\nevent-6 | 0.3500\u20130.4100 s | S(+1)\nevent-7 | 0.4100\u20130.4700 s | G(+0)\nevent-8 | 0.4700\u20130.5400 s | R(+0)\n",
+    "projection_loss": [
+      "continuous candidates",
+      "ranked alternatives",
+      "gesture topology",
+      "manual edits provenance"
+    ]
+  },
+  "correction_history": [],
+  "user_interpretation": null,
+  "display_events": [
+    {
+      "id": "event-0",
+      "start": 0,
+      "end": 400,
+      "swara": "S",
+      "register": 0,
+      "state": "nucleus",
+      "glyph": "S(+0)",
+      "rhythm": null
+    },
+    {
+      "id": "event-1",
+      "start": 400,
+      "end": 880,
+      "swara": "R",
+      "register": 0,
+      "state": "nucleus",
+      "glyph": "R(+0)",
+      "rhythm": null
+    },
+    {
+      "id": "event-2",
+      "start": 880,
+      "end": 1360,
+      "swara": "P",
+      "register": 0,
+      "state": "nucleus",
+      "glyph": "P(+0)",
+      "rhythm": null
+    },
+    {
+      "id": "event-3",
+      "start": 1360,
+      "end": 1840,
+      "swara": "G",
+      "register": 0,
+      "state": "nucleus",
+      "glyph": "G(+0)",
+      "rhythm": null
+    },
+    {
+      "id": "event-4",
+      "start": 1840,
+      "end": 2320,
+      "swara": "D",
+      "register": 0,
+      "state": "nucleus",
+      "glyph": "D(+0)",
+      "rhythm": null
+    },
+    {
+      "id": "event-5",
+      "start": 2320,
+      "end": 2800,
+      "swara": "P",
+      "register": 0,
+      "state": "nucleus",
+      "glyph": "P(+0)",
+      "rhythm": null
+    },
+    {
+      "id": "event-6",
+      "start": 2800,
+      "end": 3280,
+      "swara": "S",
+      "register": 1,
+      "state": "nucleus",
+      "glyph": "S(+1)",
+      "rhythm": null
+    },
+    {
+      "id": "event-7",
+      "start": 3280,
+      "end": 3760,
+      "swara": "G",
+      "register": 0,
+      "state": "nucleus",
+      "glyph": "G(+0)",
+      "rhythm": null
+    },
+    {
+      "id": "event-8",
+      "start": 3760,
+      "end": 4320,
+      "swara": "R",
+      "register": 0,
+      "state": "nucleus",
+      "glyph": "R(+0)",
+      "rhythm": null
+    }
+  ],
+  "gestures": [],
+  "structure": {
+    "frame_clock": "original source samples",
+    "trajectory_ref": "candidate_indexes",
+    "event_ids": [
+      "event-0",
+      "event-1",
+      "event-2",
+      "event-3",
+      "event-4",
+      "event-5",
+      "event-6",
+      "event-7",
+      "event-8"
+    ],
+    "gesture_ids": [],
+    "motif_family_candidates": [],
+    "candidate_phrase_groups": [],
+    "section": "unresolved",
+    "composition": "unresolved"
+  },
+  "review": [
+    {
+      "id": "event-0",
+      "start": 0,
+      "end": 400,
+      "priority": 0.0,
+      "alternative_disagreement": 0.0,
+      "status": "suggested review, uncalibrated"
+    },
+    {
+      "id": "event-1",
+      "start": 400,
+      "end": 880,
+      "priority": 0.0,
+      "alternative_disagreement": 0.0,
+      "status": "suggested review, uncalibrated"
+    },
+    {
+      "id": "event-2",
+      "start": 880,
+      "end": 1360,
+      "priority": 0.0,
+      "alternative_disagreement": 0.0,
+      "status": "suggested review, uncalibrated"
+    },
+    {
+      "id": "event-3",
+      "start": 1360,
+      "end": 1840,
+      "priority": 0.0,
+      "alternative_disagreement": 0.0,
+      "status": "suggested review, uncalibrated"
+    },
+    {
+      "id": "event-4",
+      "start": 1840,
+      "end": 2320,
+      "priority": 0.0,
+      "alternative_disagreement": 0.0,
+      "status": "suggested review, uncalibrated"
+    },
+    {
+      "id": "event-5",
+      "start": 2320,
+      "end": 2800,
+      "priority": 0.0,
+      "alternative_disagreement": 0.0,
+      "status": "suggested review, uncalibrated"
+    },
+    {
+      "id": "event-6",
+      "start": 2800,
+      "end": 3280,
+      "priority": 0.0,
+      "alternative_disagreement": 0.0,
+      "status": "suggested review, uncalibrated"
+    },
+    {
+      "id": "event-7",
+      "start": 3280,
+      "end": 3760,
+      "priority": 0.0,
+      "alternative_disagreement": 0.0,
+      "status": "suggested review, uncalibrated"
+    },
+    {
+      "id": "event-8",
+      "start": 3760,
+      "end": 4320,
+      "priority": 0.0,
+      "alternative_disagreement": 0.0,
+      "status": "suggested review, uncalibrated"
+    }
+  ],
+  "availability": {
+    "rhythm": "not estimated",
+    "raga": "unresolved; hints are vocabulary evidence only",
+    "composition": "unverified; motif hypotheses only",
+    "authentic_accuracy": "unverified",
+    "named_gesture_labels": "requires external adjudication"
+  },
+  "interpretation_basis": "conditional experimental research",
+  "user_register_confirmed": true,
+  "parent_revision": null,
+  "revision": "73ed0fa308cdf35734bd193f877985234ca78819302a65f2c55032db1a1a0cfe"
+}

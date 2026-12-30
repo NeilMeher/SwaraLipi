@@ -1,0 +1,22 @@
+{
+  "schema": "mahasutra-request-v1",
+  "operation": "analyse",
+  "job_id": "job-clean",
+  "request_id": "request-clean",
+  "source": {
+    "id": "synthetic-clean",
+    "sha256": "0b713405224caccf7e6a52b14b3e40b4d7a7550aa1352ee7c4ac7e0074136490",
+    "sample_rate": 8000,
+    "sample_count": 4480,
+    "span": [
+      0,
+      4480
+    ]
+  },
+  "sa_anchors": [
+    [
+      0,
+      196.0
+    ]
+  ]
+}

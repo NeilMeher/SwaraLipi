@@ -1,0 +1,79 @@
+{
+  "schema": "mahasutra-demo-index-v1",
+  "originality": "purpose-written procedural tones",
+  "measurement": "programmed contour fixtures; no authentic performance",
+  "items": [
+    {
+      "id": "clean",
+      "wave": "clean.wav",
+      "wave_sha256": "0b713405224caccf7e6a52b14b3e40b4d7a7550aa1352ee7c4ac7e0074136490",
+      "analysis": "clean.analysis.json",
+      "evidence": "clean.evidence.json",
+      "revision": "cc9ef76d447a95d4005640765d603aa48c5e8c18e2bf2b766e57903e0699dde1",
+      "label": "Synthetic demonstration"
+    },
+    {
+      "id": "drone",
+      "wave": "drone.wav",
+      "wave_sha256": "0fc1c1678694f1d20d08692318782a87b3d07aa358d4fe995dda9f8fb0229d0d",
+      "analysis": "drone.analysis.json",
+      "evidence": "drone.evidence.json",
+      "revision": "4ac88901121406eef427d8156f7ea9b2edda20bdb7fd4779b7930ed987353de3",
+      "label": "Synthetic demonstration"
+    },
+    {
+      "id": "meend",
+      "wave": "meend.wav",
+      "wave_sha256": "88e081a11f24fb6a1e82e3f68ffd9a5dd31081781d6bfb90fbc9249f61685572",
+      "analysis": "meend.analysis.json",
+      "evidence": "meend.evidence.json",
+      "revision": "ccaa6762f139be00c834b98c254522dcccbad21fb1bd8f745ff8b5ed78a243c7",
+      "label": "Synthetic demonstration"
+    },
+    {
+      "id": "taan",
+      "wave": "taan.wav",
+      "wave_sha256": "f7142833a0babfb28b03d8239c1f935610153592e6ecc9ce620009d31afbf009",
+      "analysis": "taan.analysis.json",
+      "evidence": "taan.evidence.json",
+      "revision": "a6cf8a176054fc1cf28670272b6f611789d5345af724f87bbc1ff08d0c07b01a",
+      "label": "Synthetic demonstration"
+    },
+    {
+      "id": "ambiguous-tonic",
+      "wave": "drone.wav",
+      "wave_sha256": "0fc1c1678694f1d20d08692318782a87b3d07aa358d4fe995dda9f8fb0229d0d",
+      "analysis": "ambiguous-tonic.analysis.json",
+      "evidence": "ambiguous-tonic.evidence.json",
+      "revision": "c74939a40113f825ed6ce3913de1f8e2168309e145c3c4e6166b97689ddb7816",
+      "label": "Synthetic demonstration"
+    },
+    {
+      "id": "missing-observation",
+      "wave": "clean.wav",
+      "wave_sha256": "0b713405224caccf7e6a52b14b3e40b4d7a7550aa1352ee7c4ac7e0074136490",
+      "analysis": "missing-observation.analysis.json",
+      "evidence": "missing-observation.evidence.json",
+      "revision": "102939a4ea35068c4f19b9fb1bd21219fe508cb04ddd9d7f3a3429d18bd04544",
+      "label": "Synthetic demonstration"
+    },
+    {
+      "id": "incorrect-context",
+      "wave": "taan.wav",
+      "wave_sha256": "f7142833a0babfb28b03d8239c1f935610153592e6ecc9ce620009d31afbf009",
+      "analysis": "incorrect-context.analysis.json",
+      "evidence": "incorrect-context.evidence.json",
+      "revision": "73ed0fa308cdf35734bd193f877985234ca78819302a65f2c55032db1a1a0cfe",
+      "label": "Synthetic demonstration"
+    },
+    {
+      "id": "correction",
+      "wave": "clean.wav",
+      "wave_sha256": "0b713405224caccf7e6a52b14b3e40b4d7a7550aa1352ee7c4ac7e0074136490",
+      "analysis": "correction.analysis.json",
+      "evidence": "correction.evidence.json",
+      "revision": "b3807057d9ea39ca6390b3ac55cee1b883d0c0fd7cc84bd500769b6180b3dcb3",
+      "label": "Synthetic demonstration"
+    }
+  ]
+}
