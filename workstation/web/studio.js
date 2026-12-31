@@ -241,15 +241,34 @@ function renderPaths(){
     }));
   }
 }
+function scoreGlyph(row){
+  const glyph=row.glyph||"?";
+  if(state.style==="roman"||!row.swara)return text("span",glyph);
+  const root=text("span","","devanagari-glyph");
+  const letters=glyph.replace(/[\u0307\u030d\u0323\u0332]/g,"").replace(/ \[\?\]$/u,"");
+  const core=text("span",letters,"devanagari-core");
+  core.lang="hi";
+  if(state.style==="bhatkhande"&&/[rgdn]/.test(row.swara))core.classList.add("komal");
+  if(row.register>0||(state.style==="bhatkhande"&&row.swara==="M")){
+    const signs="•".repeat(Math.min(4,Math.max(0,row.register??0)));
+    root.append(text("span",signs+(state.style==="bhatkhande"&&row.swara==="M"?"│":""),"register-above"));
+  }
+  root.append(core);
+  if(row.register<0)root.append(text("span","•".repeat(Math.min(4,-row.register)),"register-below"));
+  if(row.register==null)root.append(text("span"," [?]","register-unknown"));
+  return root;
+}
 function renderNotation() {
   const grid=$("notation-grid");grid.replaceChildren();
   const rows=state.doc?.notation?.[state.style]??[];
   if(state.selected&&!rows.some((r)=>r.id===state.selected))state.selected=null;
   for(const row of rows){
-    const node=text("button",row.glyph||"?","score-note"+(row.confirmed?" confirmed":""));
+    const node=text("button","","score-note"+(row.confirmed?" confirmed":""));
+    node.append(scoreGlyph(row));
     node.type="button";node.dataset.id=row.id;node.dataset.start=row.start;node.dataset.end=row.end;node.dataset.state=row.state;
     node.setAttribute("aria-pressed",String(row.id===state.selected));
     node.title=`${nativeSeconds(row.start).toFixed(3)}–${nativeSeconds(row.end).toFixed(3)} s`;
+    if(row.swara)node.setAttribute("aria-label",`${row.swara}, ${row.register==null?"register unresolved":"register "+row.register}, ${node.title}`);
     const timing=row.rhythm?(row.rhythm.sam?"Sam":row.rhythm.khali?"Khali":row.rhythm.cycle_phase):nativeSeconds(row.start).toFixed(2)+" s";
     node.append(text("small",timing));
     node.addEventListener("click",()=>{state.selected=row.id;seekSample(row.start);renderNotation()});
