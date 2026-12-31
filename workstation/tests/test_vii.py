@@ -15,9 +15,45 @@ from analysis import compile_project
 from backends import from_conservative,candidate
 from conservative import choose
 from project_store import Store
+from audio import describe,prepare,source_ref
+from source_auto import render
 
 
 class ViiTests(unittest.TestCase):
+    def test_unassisted_source_render_preserves_sample_clock_and_hypotheses(self):
+        audio=FIXTURE/"clean.wav"
+        meta=describe(audio)
+        s=source_ref(meta,80,meta["sample_count"]-80)
+        pcm,preparation=prepare(audio,s)
+        evidence=render(s,pcm,preparation)
+        self.assertEqual(evidence["source"],s)
+        self.assertEqual(evidence["score_semantics"],"uncalibrated-salience")
+        self.assertEqual(len(evidence["trajectories"]),3)
+        frames=evidence["frames"]
+        self.assertEqual(frames[0]["sample"],80)
+        self.assertTrue(all(a["sample"]<b["sample"]<s["span"][1] for a,b in zip(frames,frames[1:])))
+        for row,point in zip(frames,evidence["trajectories"][-1]["points"]):
+            self.assertEqual((row["sample"],row["selected"]),(point["sample"],point["candidate"]))
+        t=np.arange(s["span"][1]-s["span"][0])/s["sample_rate"]
+        static=.22*np.sin(2*np.pi*130*t)+.11*np.sin(2*np.pi*260*t)
+        ambiguous=render(s,static,preparation)
+        self.assertTrue(any(row["candidates"] for row in ambiguous["frames"]))
+        self.assertTrue(all(row["selected"] is None for row in ambiguous["frames"]))
+
+    def test_manual_dynamic_sa_interpolates_cents_without_changing_evidence(self):
+        e=sample()
+        span=e["source"]["span"]
+        base=compile_project(e,[],[sa(e["source"],196.)])
+        drift={"op":"set_sa","anchors":[[span[0],196.],[span[1]-1,202.]]}
+        revised=compile_project(e,[],[drift],parent=base["revision"],previous=base)
+        self.assertEqual(revised["acoustic_evidence_sha256"],base["acoustic_evidence_sha256"])
+        for before,after in zip(base["contour"],revised["contour"]):
+            self.assertEqual(before["conditional_f0_hz"],after["conditional_f0_hz"])
+            if before["conditional_cents"] is not None:
+                fraction=(before["sample"]-span[0])/(span[1]-1-span[0])
+                self.assertAlmostEqual(after["conditional_cents"]-before["conditional_cents"],
+                                       -1200*fraction*np.log2(202/196),places=8)
+
     def test_frozen_gate_covers_supported_octave_without_filling_absent(self):
         matrix=np.vstack((np.full((13,3),110.),np.full((13,3),220.)))
         baseline=np.array([220.,np.nan,220.])

@@ -62,7 +62,7 @@ class Store:
             try:
                 info=describe(temporary)
             except (wave.Error,EOFError) as error:
-                raise ValueError("Import a supported PCM WAV recording") from error
+                raise ValueError("Import a supported PCM or IEEE float WAV recording") from error
             target=self.root/"audio"/(info["sha256"]+".wav")
             if not target.exists():
                 temporary.replace(target)

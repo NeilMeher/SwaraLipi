@@ -45,7 +45,11 @@ def execute(job,folder):
         else:
             backend=PrincipalBackend()
         t=perf_counter()
-        raw=backend.observe(source,pcm,preparation)
+        if kind=="analyse" and job.get("provider")=="source-auto":
+            from source_auto import render
+            raw=render(source,pcm,preparation)
+        else:
+            raw=backend.observe(source,pcm,preparation)
         elapsed=perf_counter()-t
         if kind=="analyse":
             raw["backend"]["runtime_seconds"]=elapsed

@@ -10,7 +10,7 @@ import wave
 ROOT=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/"engine"))
 
-from audio import MAX_AUDIO_BYTES
+from audio import MAX_AUDIO_BYTES,prepare,source_ref
 from backends import canonical
 from exporting import notation_text,pitch_midi
 from jobs import Supervisor
@@ -26,7 +26,7 @@ class Studio:
         self.closing=False
         self.scratch=TemporaryDirectory(prefix="swaralipi-native-")
         self.audio_selection=Path(self.scratch.name)/"selection.wav"
-        self.status=tk.StringVar(value="Import a PCM WAV to create a project.")
+        self.status=tk.StringVar(value="Import a WAV to create a project.")
         self.projects=tk.StringVar()
         root.title("SwaraLipi · Native transcription studio")
         root.geometry("1140x740")
@@ -106,7 +106,7 @@ class Studio:
             self.open(self.keys[self.catalog.current()]["id"])
 
     def import_wav(self):
-        p=filedialog.askopenfilename(title="Import local PCM WAV",filetypes=[("PCM WAV","*.wav")])
+        p=filedialog.askopenfilename(title="Import local WAV",filetypes=[("WAV","*.wav")])
         if not p:
             return
         path=Path(p)
@@ -247,11 +247,22 @@ class Studio:
         import winsound
         self.stop()
         project=self.current();note=self.selected()
-        with wave.open(str(self.store.audio_path(project)),"rb") as original:
-            original.setpos(note["start"]);params=original.getparams()
-            samples=original.readframes(note["end"]-note["start"])
-        with wave.open(str(self.audio_selection),"wb") as output:
-            output.setparams(params);output.writeframes(samples)
+        original_path=self.store.audio_path(project)
+        if project["metadata"].get("audio_encoding")=="ieee-float":
+            import numpy as np
+
+            span=source_ref(project["metadata"],note["start"],note["end"])
+            pcm,_=prepare(original_path,span)
+            samples=np.rint(np.clip(pcm,-1.,1.)*32767).astype("<i2").tobytes()
+            with wave.open(str(self.audio_selection),"wb") as output:
+                output.setnchannels(1);output.setsampwidth(2);output.setframerate(span["sample_rate"])
+                output.writeframes(samples)
+        else:
+            with wave.open(str(original_path),"rb") as original:
+                original.setpos(note["start"]);params=original.getparams()
+                samples=original.readframes(note["end"]-note["start"])
+            with wave.open(str(self.audio_selection),"wb") as output:
+                output.setparams(params);output.writeframes(samples)
         winsound.PlaySound(str(self.audio_selection),winsound.SND_FILENAME|winsound.SND_ASYNC)
 
     @staticmethod

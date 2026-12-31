@@ -11,6 +11,9 @@ from time import monotonic,sleep
 import unittest
 from urllib.request import Request,urlopen
 
+import numpy as np
+from scipy.io import wavfile
+
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 sys.path.insert(0,str(ROOT/"engine"))
@@ -40,6 +43,25 @@ def sa(source,hz=196.):
 
 
 class AcousticTests(unittest.TestCase):
+    def test_float_wav_preserves_original_clock_and_level(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/"float.wav"
+            signal=np.array([[.1,-.2],[.3,.4],[1.25,.6],[.7,-.8]],dtype=np.float32)
+            wavfile.write(path,8000,signal)
+            meta=describe(path)
+            identity=sha256(path.read_bytes()).hexdigest()
+            source=source_ref(meta,1,3)
+            pcm,transform=prepare(path,source,0)
+            self.assertEqual(source["sha256"],identity)
+            self.assertEqual(meta["audio_encoding"],"ieee-float")
+            self.assertEqual(transform["mapping"],"identity")
+            self.assertEqual(transform["original_span"],[1,3])
+            np.testing.assert_array_equal(pcm,signal[1:3,0])
+            signal[1,0]=np.inf
+            wavfile.write(path,8000,signal)
+            with self.assertRaisesRegex(ValueError,"non-finite"):
+                prepare(path,source_ref(describe(path),1,3),0)
+
     def test_hash_stable_acoustic_roundtrip(self):
         x=sample()
         self.assertEqual(canonical(decode(canonical(x))),canonical(x))
@@ -284,6 +306,11 @@ class LocalServiceTests(unittest.TestCase):
                     a=result["analysis"]
                     self.assertTrue(a["contour"])
                     self.assertEqual(a["backend"]["id"],"MAHASUTRA-II-adaptive")
+                    live=wait(http(path+"/analyse",{"expected_revision":a["revision"],"provider":"source-auto",
+                                                     "commands":[sa(a["source"])]}))
+                    self.assertEqual(live["type"],"final",live)
+                    a=http(path)["analysis"]
+                    self.assertEqual(a["backend"]["id"],"swaralipi-source-auto-1")
                     corrected=wait(http(path+"/correct",{"expected_revision":a["revision"],"commands":[sa(a["source"],198)]}))
                     self.assertEqual(corrected["type"],"final",corrected)
                     b=http(path)["analysis"]

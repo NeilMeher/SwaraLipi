@@ -20,6 +20,24 @@ MAX_JOBS = 1
 DEADLINE = 90
 
 
+def stop_worker(proc):
+    if proc.poll() is not None:
+        return
+    if os.name=="nt":
+        # The Windows venv executable can be a redirector with a real Python child.
+        taskkill=Path(os.environ.get("SystemRoot",r"C:\Windows"))/"System32/taskkill.exe"
+        try:
+            tree=subprocess.run([str(taskkill),"/PID",str(proc.pid),"/T","/F"],
+                                stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=4,
+                                creationflags=subprocess.CREATE_NO_WINDOW)
+            if tree.returncode==0:
+                return
+        except (OSError,subprocess.TimeoutExpired):
+            pass
+    if proc.poll() is None:
+        proc.kill()
+
+
 @dataclass
 class Job:
     key:str
@@ -33,6 +51,20 @@ class Supervisor:
         self.store=store
         self.jobs={}
         self.lock=threading.Lock()
+        self.closing=False
+
+    def shutdown(self):
+        with self.lock:
+            self.closing=True
+            for job in self.jobs.values():
+                if job.state["type"]=="progress":
+                    job.cancel.set()
+        deadline=monotonic()+12
+        while monotonic()<deadline:
+            with self.lock:
+                if all(job.state["type"]!="progress" for job in self.jobs.values()):
+                    return
+            threading.Event().wait(.05)
 
     def status(self,key):
         with self.lock:
@@ -63,6 +95,9 @@ class Supervisor:
         action=options["operation"]
         if action not in {"analyse","correct","import-sama","import-evidence","import-conservative"}:
             raise ValueError("Unsupported job operation")
+        provider=options.get("provider","reference")
+        if provider not in {"reference","source-auto"} or (provider!="reference" and action!="analyse"):
+            raise ValueError("Unsupported live acoustic provider")
         if action=="correct" and not prior:
             raise ValueError("Analyse a view before applying a correction")
         meta=project["metadata"]
@@ -72,12 +107,14 @@ class Supervisor:
             raise ValueError("Expected a short list of corrections")
         if prior and action=="correct" and len(commands)+len(prior["correction_history"])>150:
             raise ValueError("This research revision has reached its correction limit")
-        control={"source":source,"operation":action,"commands":commands,"channel":options.get("channel"),
+        control={"source":source,"operation":action,"commands":commands,"channel":options.get("channel"),"provider":provider,
                  "audio_path":str(self.store.audio_path(project)),"parent_revision":parent}
         if action=="correct":
             control["evidence_path"]=str(self.store.evidence_path(project["evidence_ref"]))
         job=Job(uuid.uuid4().hex,key)
         with self.lock:
+            if self.closing:
+                raise Conflict("The workstation is closing")
             if sum(j.state["type"]=="progress" for j in self.jobs.values())>=MAX_JOBS:
                 raise Conflict("An analysis is already running. Wait or cancel it.")
             self.jobs[job.key]=job
@@ -105,7 +142,10 @@ class Supervisor:
                     with subprocess.Popen(args,stdout=subprocess.PIPE,stderr=stderr,text=True,
                                           encoding="utf-8",bufsize=1,env=env) as proc:
                         threading.Thread(target=self.logs,args=(proc.stdout,lines),daemon=True).start()
-                        terminal=self.wait_worker(job,proc,lines)
+                        try:
+                            terminal=self.wait_worker(job,proc,lines)
+                        finally:
+                            stop_worker(proc)
                 if terminal["type"]=="final":
                     if job.cancel.is_set():
                         terminal={"type":"cancelled","phase":"Cancelled before saving"}
@@ -132,7 +172,7 @@ class Supervisor:
         terminal=None
         while monotonic()<deadline:
             if job.cancel.is_set():
-                proc.kill()
+                stop_worker(proc)
                 return {"type":"cancelled","phase":"Cancelled before saving"}
             try:
                 line=lines.get(timeout=.1)
@@ -154,5 +194,5 @@ class Supervisor:
                 terminal=row
             else:
                 raise ValueError("Unknown worker message")
-        proc.kill()
+        stop_worker(proc)
         return {"type":"error","error_code":"TIMEOUT","message":"Analysis timed out. Try a shorter view."}

@@ -159,11 +159,15 @@ function render() {
   const [a,b]=view();
   hint("range-label",`${nativeSeconds(a).toFixed(2)}–${nativeSeconds(b).toFixed(2)} s`);
   $("analyse").disabled=state.mode!=="local";
+  $("analysis-provider").hidden=state.mode!=="local";
+  $("analysis-provider").disabled=Boolean(state.job);
   $("analyse").textContent=state.job?"Cancel analysis":"Analyze view";
   $("open-project").disabled=!state.local;
   $("backend-button").disabled=state.mode!=="local"||Boolean(state.job);
   $("inspector-state").textContent=state.mode==="demo"?"Synthetic":state.mode==="browser"?"Preview":"Experimental";
   $("sa-form").hidden=state.mode==="browser";
+  $("sa-drift").hidden=state.mode!=="local"||!doc;
+  $("sa-drift").disabled=Boolean(state.job);
   $("raga-button").disabled=state.mode!=="local"||!doc;
   $("rhythm-button").disabled=state.mode!=="local"||!doc;
   $("target-button").disabled=!doc||state.mode!=="local";
@@ -174,7 +178,9 @@ function render() {
   const tonicList=$("tonics");tonicList.replaceChildren();
   for(const h of hs.slice(0,5)){
     const hz=h.anchors[0][1];
-    tonicList.append(button(`${hz.toFixed(2)} Hz · ${h.octave_status==="user-confirmed"?"confirmed":"conditional"}`,()=>{
+    const last=h.anchors.at(-1)[1];
+    const frequency=h.anchors.length>1?`${hz.toFixed(2)} → ${last.toFixed(2)} Hz`:`${hz.toFixed(2)} Hz`;
+    tonicList.append(button(`${frequency} · ${h.octave_status==="user-confirmed"?"confirmed":"conditional"}`,()=>{
       $("sa").value=hz.toFixed(4);$("sa").focus();
     }));
   }
@@ -614,7 +620,7 @@ act("open-project",async()=>{
   if(!projects.length)list.append(text("div","Import a WAV to create a local project.","subtle"));
   showDialog("Local projects",list);
 });
-act("analyse",()=>state.job?post("/api/jobs/"+state.job,{}):job("analyse",{span:view()}));
+act("analyse",()=>state.job?post("/api/jobs/"+state.job,{}):job("analyse",{span:view(),provider:$("analysis-provider").value}));
 act("view-button",switchRange);
 act("fit",()=>{state.window=null;render()});
 act("export-button",exportDialog);
@@ -654,6 +660,23 @@ $("sa-form").addEventListener("submit",(e)=>{
   e.preventDefault();const hz=Number($("sa").value);
   if(!(hz>0)){notice("Enter a positive Sa frequency.",true);return}
   apply([{op:"set_sa",anchors:[[source().span[0],hz]]}]).catch(reportError);
+});
+act("sa-drift",()=>{
+  const {span,sample_rate}=source();
+  const confirmed=state.doc.tonic.hypotheses.find(h=>h.octave_status==="user-confirmed");
+  const previous=confirmed?.anchors??[[span[0],$("sa").value],[span[1]-1,$("sa").value]];
+  const start=previous[0];
+  const end=previous.length>1?previous.at(-1):[span[1]-1,start[1]];
+  modal("Set source-linked Sa anchors",[
+    {key:"start",title:"First anchor (original seconds)",type:"number",step:"any",min:0,required:true,value:start[0]/sample_rate},
+    {key:"firstHz",title:"First anchor (Hz)",type:"number",step:"any",min:1,required:true,value:start[1]},
+    {key:"end",title:"Second anchor (original seconds)",type:"number",step:"any",min:0,required:true,value:end[0]/sample_rate},
+    {key:"lastHz",title:"Second anchor (Hz)",type:"number",step:"any",min:1,required:true,value:end[1]}
+  ],v=>{
+    const a=Math.round(Number(v.start)*sample_rate),b=Math.round(Number(v.end)*sample_rate);
+    if(a<span[0]||b>=span[1]||a>=b)throw Error("Choose two increasing times inside the analyzed view.");
+    return apply([{op:"set_sa",anchors:[[a,Number(v.firstHz)],[b,Number(v.lastHz)]]}]);
+  });
 });
 act("raga-button",()=>modal("Add a Raga clue",[
   {key:"name",title:"Raga name",required:true},

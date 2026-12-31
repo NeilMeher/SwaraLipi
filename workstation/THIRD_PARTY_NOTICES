@@ -4,6 +4,11 @@ and Tk/Tcl where supplied by Python. These runtimes and libraries are not redist
 with this source release. Chromium used for browser testing is not bundled. Interface
 styles rely on existing platform fonts and ship no font files.
 
+The optional Windows shell uses separately installed pywebview (BSD 3-Clause),
+Python.NET (MIT), and the Microsoft WebView2 Runtime under Microsoft's terms.
+Their packages, notices, and transitive dependencies remain in the consumer's
+environment. This source distribution bundles no WebView2 runtime or wheels.
+
 No external estimator implementation, model weight, GPL/AGPL component, third-party
 glyph file, or ROD recording is included in the screened source distribution. Consult
 each upstream dependency's terms before redistributing a packaged binary or wheel.

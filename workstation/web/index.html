@@ -24,7 +24,7 @@
       <div class="recording-head">
         <div class="record-icon" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></div>
         <div class="rec-info"><p id="recording-kind" class="kicker">Loading</p><h2 id="recording-title">Recording</h2><p id="recording-detail"></p></div>
-        <div class="recording-actions"><button class="outline" id="view-button" type="button">View range</button><button class="primary" id="analyse" type="button">Analyze view</button></div>
+        <div class="recording-actions"><select id="analysis-provider" aria-label="Acoustic engine" hidden><option value="reference">Reference engine</option><option value="source-auto">Source-aware research</option></select><button class="outline" id="view-button" type="button">View range</button><button class="primary" id="analyse" type="button">Analyze view</button></div>
       </div>
       <div class="toolbar"><div class="tool-left"><span class="pill selected">Waveform & pitch</span><button id="fit" type="button" class="text-button">Fit view</button></div><div class="segmented" aria-label="Pitch units"><button id="hz" aria-pressed="true" type="button">Hz</button><button id="cents" aria-pressed="false" type="button">Cents</button></div></div>
       <div class="charts">
@@ -43,7 +43,7 @@
       <div class="side-head"><div><p class="kicker">Recording context</p><h2 id="inspector-title">Inspector</h2></div><span id="inspector-state" class="status-chip">Research</span></div>
       <div class="tabs" role="group" aria-label="Inspector view"><button type="button" data-tab="analysis" aria-pressed="true">Analysis</button><button type="button" data-tab="source" aria-pressed="false">Source</button><button type="button" data-tab="history" aria-pressed="false">History</button></div>
       <div id="analysis-tab" class="tab-content">
-        <section class="ins-section"><div class="section-line"><h3>Tonic · Sa</h3><span id="tonic-status" class="subtle"></span></div><form id="sa-form" class="inline-form"><label for="sa" class="sr-only">Sa frequency in Hertz</label><div class="field-unit"><input id="sa" type="number" step="any" min="1" placeholder="Enter Sa"><span>Hz</span></div><button type="submit" class="outline">Confirm</button></form><div id="tonics" class="compact-list"></div></section>
+        <section class="ins-section"><div class="section-line"><h3>Tonic · Sa</h3><span id="tonic-status" class="subtle"></span></div><form id="sa-form" class="inline-form"><label for="sa" class="sr-only">Sa frequency in Hertz</label><div class="field-unit"><input id="sa" type="number" step="any" min="1" placeholder="Enter Sa"><span>Hz</span></div><button type="submit" class="outline">Confirm</button></form><div id="tonics" class="compact-list"></div><button id="sa-drift" class="text-button" type="button" hidden>Set Sa drift…</button></section>
         <section class="ins-section"><div class="section-line"><h3>Raga hypotheses</h3><button class="text-button" id="raga-button" type="button">Add clue</button></div><div id="raga-info" class="subtle"></div></section>
         <section class="ins-section"><div class="section-line"><h3>Rhythmic alignment</h3><button class="text-button" id="rhythm-button" type="button">Set</button></div><div id="rhythm-info" class="subtle"></div></section>
         <section class="ins-section"><div class="section-line"><h3>Phrase navigation</h3></div><div id="phrases" class="compact-list subtle"></div></section>

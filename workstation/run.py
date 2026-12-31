@@ -208,7 +208,10 @@ def make_server(port,data,static):
     if not (root/"index.html").is_file():
         raise ValueError("Build the static workstation with build_web.py before launching")
     store=Store(data)
-    return ThreadingHTTPServer(("127.0.0.1",port),partial(Handler,store=store,supervisor=Supervisor(store),static=root))
+    supervisor=Supervisor(store)
+    server=ThreadingHTTPServer(("127.0.0.1",port),partial(Handler,store=store,supervisor=supervisor,static=root))
+    server.supervisor=supervisor
+    return server
 
 
 def open_desktop(url,data):
@@ -242,3 +245,5 @@ if __name__=="__main__":
             server.serve_forever()
         except KeyboardInterrupt:
             pass
+        finally:
+            server.supervisor.shutdown()

@@ -1,5 +1,5 @@
 {
-  "version": "0.7.0",
+  "version": "0.7.1",
   "ownership_scope": "Original principal MAHĀSŪTRA implementations, product source, and original synthetic demos approved under Apache-2.0. No external code, model weights, imported recordings, or research snapshots.",
   "source_paths": [
     "research/principal/mahasutra/directive_ii/configs/reference_engine.json",
@@ -48,6 +48,7 @@
     "workstation/build_web.py",
     "workstation/contracts/acoustics-v1.json",
     "workstation/contracts/analysis-v1.json",
+    "workstation/desktop.py",
     "workstation/engine/analysis.py",
     "workstation/engine/audio.py",
     "workstation/engine/backends.py",
@@ -56,6 +57,7 @@
     "workstation/engine/exporting.py",
     "workstation/engine/jobs.py",
     "workstation/engine/project_store.py",
+    "workstation/engine/source_auto.py",
     "workstation/engine/worker_vi.py",
     "workstation/native_studio.py",
     "workstation/reports/studio-browser.png",
