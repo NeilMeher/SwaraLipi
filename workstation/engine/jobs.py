@@ -96,7 +96,7 @@ class Supervisor:
         if action not in {"analyse","correct","import-sama","import-evidence","import-conservative"}:
             raise ValueError("Unsupported job operation")
         provider=options.get("provider","reference")
-        if provider not in {"reference","source-auto"} or (provider!="reference" and action!="analyse"):
+        if provider not in {"reference","source-auto","siddhi"} or (provider!="reference" and action!="analyse"):
             raise ValueError("Unsupported live acoustic provider")
         if action=="correct" and not prior:
             raise ValueError("Analyse a view before applying a correction")

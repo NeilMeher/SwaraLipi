@@ -263,6 +263,9 @@ def compile_project(evidence,peaks,operations=(),*,parent=None,previous=None):
         found.update(state="unresolved",swara=None,coordinate=None,register=None,intonation=None)
     gestures=core["gestures"]
     rhythm=extract_rhythm(options.get("rhythm"),source,selected)
+    suggestions=evidence["backend"].get("pulse_candidates",[])
+    if suggestions:
+        rhythm["pulse_candidates"]=suggestions
     shrink,points=add_tonal_views(selected,artifact)
     if not points:
         points=artifact["continuous"]

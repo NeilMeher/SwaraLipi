@@ -8,6 +8,7 @@ from time import perf_counter
 from analysis import compile_project
 from audio import prepare,waveform
 from backends import ImportedBackend,PrincipalBackend,decode,from_sama,from_conservative,canonical
+from pulse import pulse_candidates
 
 
 def emit(kind,**data):
@@ -45,7 +46,10 @@ def execute(job,folder):
         else:
             backend=PrincipalBackend()
         t=perf_counter()
-        if kind=="analyse" and job.get("provider")=="source-auto":
+        if kind=="analyse" and job.get("provider")=="siddhi":
+            from siddhi import render
+            raw=render(source,pcm,preparation)
+        elif kind=="analyse" and job.get("provider")=="source-auto":
             from source_auto import render
             raw=render(source,pcm,preparation)
         else:
@@ -53,6 +57,7 @@ def execute(job,folder):
         elapsed=perf_counter()-t
         if kind=="analyse":
             raw["backend"]["runtime_seconds"]=elapsed
+        raw["backend"]["pulse_candidates"]=pulse_candidates(pcm,source)
         previous=None
         operations=job.get("commands",[])
     emit("progress",phase="Interpreting pitch and notation",percent=72)

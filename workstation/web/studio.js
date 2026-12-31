@@ -184,8 +184,20 @@ function render() {
       $("sa").value=hz.toFixed(4);$("sa").focus();
     }));
   }
+  if(!confirmed){
+    for(const proposal of (doc?.backend?.tonic_alternatives??[]).slice(0,4)){
+      if(!Number.isFinite(proposal.hz)||hs.some(h=>Math.abs(1200*Math.log2(h.anchors[0][1]/proposal.hz))<35))continue;
+      tonicList.append(button(`${proposal.hz.toFixed(2)} Hz · ${proposal.condition}`,()=>{
+        $("sa").value=proposal.hz.toFixed(4);$("sa").focus();
+      }));
+    }
+  }
   const predicted=doc?.raga?.ranked_clues??[];
   hint("raga-info",predicted.length?predicted.map((r)=>`${r.id} · ${r.support} compatible / ${r.contradiction} contrary`).join(" | "):"Unknown. No verified Raga assignment.");
+  const pulseList=$("pulse-candidates");pulseList.replaceChildren();
+  for(const p of (doc?.rhythm?.pulse_candidates??[]).slice(0,3)){
+    if(Number.isFinite(p.bpm))pulseList.append(button(`${p.bpm.toFixed(1)} BPM · onset spacing`,()=>openRhythm(p.bpm)));
+  }
   hint("rhythm-info",doc?.rhythm?.status==="manual alignment"?
     `${doc.rhythm.cycle_length} Matra · Sam at ${nativeSeconds(doc.rhythm.sam_sample).toFixed(2)} s`:
     doc?.rhythm?.status==="user marked free rhythm"?"Free rhythm · user marked":"Unknown. Set tempo and Sam to align the score.");
@@ -571,7 +583,8 @@ function xml(s){return String(s).replace(/[&<>"']/g,v=>({"&":"&amp;","<":"&lt;",
 function exportDialog() {
   const rows=state.doc?.notation?.[state.style]??[];
   const formats=[["Analysis + acoustic evidence (JSON)","json"],
-    ["Notation and source times (text)","txt"],["Notation preview (SVG)","svg"],["Print / Save as PDF","pdf"]];
+    ["Notation and source times (text)","txt"],["Source-linked events (CSV)","csv"],
+    ["Notation preview (SVG)","svg"],["Print / Save as PDF","pdf"]];
   if(state.mode==="local"&&state.doc?.contour?.some((p)=>p.conditional_f0_hz!=null))formats.push(["Pitch trajectory (microtonal MIDI)","midi"]);
   modal("Export notation",[{key:"format",title:"Format",options:formats}],async(v)=>{
     if(v.format==="pdf"){window.print();return}
@@ -584,6 +597,14 @@ function exportDialog() {
       const packet={schema:state.manuallyEdited?"swaralipi-browser-review-v1":"swaralipi-export-v1",
         analysis:state.doc,acoustics:state.evidence,origin:"experimental transcription"};
       download("swaralipi-analysis.json",JSON.stringify(packet,null,2),"application/json");return;
+    }
+    if(v.format==="csv"){
+      const header=["recording_sha256","revision","event_id","start_sample","end_sample_exclusive",
+                    "start_seconds","end_seconds","swara","register","matra","user_locked"];
+      const records=(state.doc.notation.roman??[]).map(r=>[source().sha256??"",state.doc.revision??"",r.id,r.start,r.end,
+        nativeSeconds(r.start).toFixed(6),nativeSeconds(r.end).toFixed(6),r.swara,r.register,r.rhythm?.matra,Boolean(r.confirmed)]);
+      const cell=value=>`"${String(value??"").replaceAll('"','""')}"`;
+      download("swaralipi-events.csv",[header,...records].map(row=>row.map(cell).join(",")).join("\r\n")+"\r\n","text/csv;charset=utf-8");return;
     }
     const lines=[`SwaraLipi · ${state.style} preview`,"Original source seconds · uncertain register [?]",...rows.map((r)=>
       `${nativeSeconds(r.start).toFixed(3)}–${nativeSeconds(r.end).toFixed(3)} | ${r.glyph}`+(r.rhythm?` | ${r.rhythm.matra} Matra`:""))];
@@ -688,9 +709,9 @@ act("raga-button",()=>modal("Add a Raga clue",[
   if(active.some((s)=>!swaras.includes(s)))throw Error("Use the Roman Swaras S r R g G m M P d D n N.");
   return apply([{op:"set_raga_profile",profile:{id:v.name,active,phrase:v.phrase.trim()?v.phrase.trim().split(/\s+/):[],reference:v.ref,weight:.5}}]);
 }));
-act("rhythm-button",()=>modal("Set rhythmic alignment",[
+function openRhythm(proposedBpm=80){return modal("Set rhythmic alignment",[
   {key:"mode",title:"Alignment",options:[["Manual cycle","cycle"],["Free rhythm","free"],["Clear alignment","clear"]]},
-  {key:"bpm",title:"Tempo (BPM)",type:"number",min:1,max:400,step:"any",value:80},
+  {key:"bpm",title:"Tempo (BPM)",type:"number",min:1,max:400,step:"any",value:proposedBpm},
   {key:"cycle",title:"Matra per cycle",type:"number",min:1,max:128,value:16},
   {key:"sam",title:"Sam (original seconds)",type:"number",min:0,step:"any",value:audio.currentTime.toFixed(3)},
   {key:"vibhag",title:"Vibhag starts (zero-based, optional)",placeholder:"0 4 8 12"},
@@ -700,7 +721,8 @@ act("rhythm-button",()=>modal("Set rhythmic alignment",[
   const rhythm=v.mode==="clear"?null:v.mode==="free"?{mode:"free"}:{mode:"cycle",tempo:[[0,v.bpm]],
     cycle:Number(v.cycle),sam:Math.round(Number(v.sam)*source().sample_rate),vibhag:positions(v.vibhag),khali:positions(v.khali)};
   return apply([{op:"set_rhythm",rhythm}]);
-}));
+});}
+act("rhythm-button",()=>openRhythm());
 act("target-button",()=>{
   const event=state.doc?.notation?.roman?.find((r)=>r.id===state.selected);
   modal("Set target reference",[{key:"name",title:"Intended performer or instrument",required:true},

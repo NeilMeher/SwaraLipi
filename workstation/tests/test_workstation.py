@@ -311,6 +311,11 @@ class LocalServiceTests(unittest.TestCase):
                     self.assertEqual(live["type"],"final",live)
                     a=http(path)["analysis"]
                     self.assertEqual(a["backend"]["id"],"swaralipi-source-auto-1")
+                    siddhi=wait(http(path+"/analyse",{"expected_revision":a["revision"],"provider":"siddhi",
+                                                       "commands":[sa(a["source"])]}))
+                    self.assertEqual(siddhi["type"],"final",siddhi)
+                    a=http(path)["analysis"]
+                    self.assertEqual(a["backend"]["id"],"siddhi-persistent-spectrum-v1")
                     corrected=wait(http(path+"/correct",{"expected_revision":a["revision"],"commands":[sa(a["source"],198)]}))
                     self.assertEqual(corrected["type"],"final",corrected)
                     b=http(path)["analysis"]
